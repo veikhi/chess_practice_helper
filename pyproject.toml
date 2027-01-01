@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chess-think-time-estimator"
+version = "1.0.0"
+requires-python = ">=3.10"
+dependencies = ["chess>=1.10", "numpy>=1.24"]
+
+[project.optional-dependencies]
+mine = ["zstandard>=0.22"]
+collect = ["zstandard>=0.22"]  # only for .zst files
+ml = ["lightgbm>=4"]
+dev = ["pytest", "zstandard>=0.22"]
+
+[project.scripts]
+tt = "think_time_estimator.cli:main"
+tt-mine = "think_time_estimator.cli:main_mine"
+tt-collect = "think_time_estimator.cli:main_collect"
+tt-predict = "think_time_estimator.cli:main_predict"
+tt-validate = "think_time_estimator.cli:main_validate"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

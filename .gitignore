@@ -1,0 +1,17 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+.env
+/build/
+/dist/
+/data/
+/trial/
+/engine_test/
+*.pgn
+*.zst
+*.stats.npz
+*.state.sqlite
+request.json
+*.exe
+/full/
